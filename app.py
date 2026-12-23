@@ -111,8 +111,13 @@ def log_event(event_type):
 # --- AUTHENTICATION ---
 def check_password():
     """Returns `True` if the user had the correct password."""
+    access_code = os.environ.get("APP_ACCESS_CODE")
+    if not access_code:
+        st.error("Set the APP_ACCESS_CODE environment variable, then restart the app.")
+        return False
+
     def password_entered():
-        if st.session_state["password"] == "Logistics2025":
+        if st.session_state["password"] == access_code:
             st.session_state["password_correct"] = True
             del st.session_state["password"]
         else:

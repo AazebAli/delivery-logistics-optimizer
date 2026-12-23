@@ -14,10 +14,11 @@ A Streamlit app that finds a short delivery route through a set of stops with a 
 
 ```bash
 pip install -r requirements.txt
+export APP_ACCESS_CODE=choose-a-code     # PowerShell: $env:APP_ACCESS_CODE="choose-a-code"
 streamlit run app.py
 ```
 
-The app asks for a security code first. It is set in `check_password()` in `app.py`.
+The app asks for this code before it opens.
 
 An internet connection is needed, because the street network is downloaded from OpenStreetMap for the area around your stops.
 
